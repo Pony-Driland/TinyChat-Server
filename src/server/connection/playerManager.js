@@ -15,6 +15,8 @@ import {
   ROOM_ROLES,
 } from './values';
 
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').EmitTo} EmitTo */
+
 /**
  * Music player of the roleplay rooms.
  *
@@ -559,8 +561,8 @@ const playlistRooms = async (playlist) => {
  * Registers the music player events.
  *
  * @param {import('socket.io').Socket} socket - Client socket.
- * @param {import('../proxyOnConnection.mjs').EmitTo} emitTo - Room broadcaster.
- * @param {import('../proxyOnConnection.mjs').EmitTo} socketTo - Socket room broadcaster.
+ * @param {EmitTo} emitTo - Room broadcaster.
+ * @param {EmitTo} socketTo - Socket room broadcaster.
  */
 export default function playerManager(socket, emitTo, socketTo) {
   /**

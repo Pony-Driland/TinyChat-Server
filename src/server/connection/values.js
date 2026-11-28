@@ -3,6 +3,9 @@ import { isJsonObject } from 'tiny-essentials/basics/objChecker';
 import TinyPromiseQueue from 'tiny-essentials/libs/utils/TinyPromiseQueue';
 import TinyRateLimiter from 'tiny-essentials/libs/math/TinyRateLimiter';
 import db from './sql';
+
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').SocketEmit} SocketEmit */
+
 const AsyncFunction = (async () => {}).constructor;
 export const roomQueue = new TinyPromiseQueue();
 
@@ -424,7 +427,7 @@ export const getRateLimit = () => ({
   openRegistration: getIniConfig('OPEN_REGISTRATION'),
 });
 
-/** @param {import('../proxyOnConnection.mjs').SocketEmit} socketEmit */
+/** @param {SocketEmit} socketEmit */
 export const sendRateLimit = (socketEmit) => {
   return socketEmit('ratelimt-updated', getRateLimit());
 };

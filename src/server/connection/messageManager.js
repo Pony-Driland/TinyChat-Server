@@ -17,6 +17,8 @@ import {
   canSpeakInRoom,
 } from './values';
 
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').EmitTo} EmitTo */
+
 /**
  * Resolves the purge window chosen by the room owner.
  *
@@ -178,8 +180,8 @@ const purgeRows = async ({ table, trashTable, column, roomId, rows }) => {
 
 /**
  * @param {import('socket.io-client').Socket} socket
- * @param {import('../proxyOnConnection.mjs').EmitTo} socketTo
- * @param {import('../proxyOnConnection.mjs').EmitTo} emitTo
+ * @param {EmitTo} socketTo
+ * @param {EmitTo} emitTo
  */
 export default function messageManager(socket, socketTo, emitTo) {
   // Large payloads are split so the browser never has to parse a huge packet.

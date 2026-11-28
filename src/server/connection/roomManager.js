@@ -29,11 +29,14 @@ import {
   ROOM_ROLES,
 } from './values';
 
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').EmitTo} EmitTo */
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').SocketEmit} SocketEmit */
+
 /**
  * @param {import('socket.io-client').Socket} socket
- * @param {import('../proxyOnConnection.mjs').EmitTo} emitTo
- * @param {import('../proxyOnConnection.mjs').EmitTo} socketTo
- * @param {import('../proxyOnConnection.mjs').SocketEmit} socketEmit
+ * @param {EmitTo} emitTo
+ * @param {EmitTo} socketTo
+ * @param {SocketEmit} socketEmit
  */
 export default function roomManager(socket, emitTo, socketTo, socketEmit) {
   socket.on('exists-room', async (data, fn) => {

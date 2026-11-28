@@ -18,9 +18,11 @@ import {
   loginIsRateLimited,
 } from './values';
 
+/** @typedef {import('tiny-server-essentials/proxy/client/onConnection').EmitTo} EmitTo */
+
 /**
  * @param {import('socket.io-client').Socket} socket
- * @param {import('../proxyOnConnection.mjs').EmitTo} emitTo
+ * @param {EmitTo} emitTo
  */
 export default function userManager(socket, emitTo) {
   /**
