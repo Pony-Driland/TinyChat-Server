@@ -2,7 +2,10 @@ import { createHash } from 'crypto';
 import { isJsonObject } from 'tiny-essentials/basics/objChecker';
 import TinyPromiseQueue from 'tiny-essentials/libs/utils/TinyPromiseQueue';
 import TinyRateLimiter from 'tiny-essentials/libs/math/TinyRateLimiter';
+import TinySocketStreamServer from 'tiny-essentials/webTemplates/socket.io/4.8/stream/Server';
 import db from './sql';
+
+export const streamInstance = new TinySocketStreamServer({ io: null });
 
 /** @typedef {import('tiny-server-essentials/proxy/client/onConnection').SocketEmit} SocketEmit */
 

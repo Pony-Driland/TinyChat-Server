@@ -1,6 +1,5 @@
 import { countObj, isJsonObject } from 'tiny-essentials/basics/objChecker';
 import db from './sql';
-import { createStreamBroadcast } from './stream';
 import {
   userMsgIsRateLimited,
   userSession,
@@ -15,6 +14,7 @@ import {
   userMsgDeleteIsRateLimited,
   userMsgLoadIsRateLimited,
   canSpeakInRoom,
+  streamInstance,
 } from './values';
 
 /** @typedef {import('tiny-server-essentials/proxy/client/onConnection').EmitTo} EmitTo */
@@ -185,8 +185,8 @@ const purgeRows = async ({ table, trashTable, column, roomId, rows }) => {
  */
 export default function messageManager(socket, socketTo, emitTo) {
   // Large payloads are split so the browser never has to parse a huge packet.
-  const streamTo = createStreamBroadcast(emitTo);
-  const streamSocketTo = createStreamBroadcast(socketTo);
+  const streamTo = streamInstance.createStreamBroadcast(emitTo);
+  const streamSocketTo = streamInstance.createStreamBroadcast(socketTo);
   socket.on('send-message', async (data, fn) => {
     if (noDataInfo(data, fn)) return;
     const { message, roomId, tokens, model, hash, isModel, errorCode } = data;

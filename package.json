@@ -1,6 +1,6 @@
 {
     "name": "tiny-rpg-chat-server",
-    "version": "1.0.0-test-6",
+    "version": "1.0.0-test-7",
     "description": "Lightweight roleplay/RPG chat room server",
     "engines": {
         "node": ">=20.0.0"
@@ -36,7 +36,7 @@
         "socket.io": "^4.8.4",
         "socket.io-client": "^4.8.4",
         "sqlite3": "^6.0.1",
-        "tiny-essentials": "^1.29.10",
+        "tiny-essentials": "^1.29.14",
         "tiny-server-essentials": "^1.1.3"
     },
     "devDependencies": {
