@@ -2,7 +2,7 @@ import path from 'path';
 import { isJsonObject } from 'tiny-essentials/basics/objChecker';
 import SocketIoProxyServer from 'tiny-server-essentials/proxy/server';
 
-import { pConsole as console } from '../api/isDebug';
+import { pConsole as console, formatLogTimestamp } from '../api/isDebug';
 import { applyOverrides, ConfigOverrideError, parseOverrides } from '../api/configOverrides';
 import { VERSION, getProxyHelp } from '../api/help';
 
@@ -16,6 +16,7 @@ const tdbProxy = new TinyDebugger({
   useLogTimestamp: true,
   debugMode: true,
   logger: {},
+  formatLogTimestamp,
 });
 
 const console = tdbProxy.toConsole();
