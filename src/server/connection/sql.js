@@ -336,7 +336,7 @@ export const startDatabase = async (appStorage) => {
       );
     });
 
-    db.migrator.addMigration(3, async (database) => {
+    db.migrator.addMigration(4, async (database) => {
       // `observation` is the reason the dice were rolled. It is a free text
       // shown next to the result, so an empty string is a valid value.
       await database.run(
