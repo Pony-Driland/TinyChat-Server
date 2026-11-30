@@ -1,8 +1,11 @@
 import { join } from 'path';
 import PuddySql from 'puddysql';
-import { isDebug, console } from '../../api/isDebug';
+import { isDebug, useLogColors, console } from '../../api/isDebug';
 
 const db = new PuddySql.Instance();
+
+// Keep the PuddySQL debug output in sync with the rest of the process.
+db.setConsoleColors(useLogColors);
 
 export const startDatabase = async (appStorage) => {
   const { config, appDir } = appStorage;
