@@ -2,7 +2,7 @@ import path from 'path';
 import { isJsonObject } from 'tiny-essentials/basics/objChecker';
 import SocketIoProxyServer from 'tiny-server-essentials/proxy/server';
 
-import { pConsole as console, formatLogTimestamp } from '../api/isDebug';
+import { formatLogTimestamp } from '../api/isDebug';
 import { applyOverrides, ConfigOverrideError, parseOverrides } from '../api/configOverrides';
 import { VERSION, getProxyHelp } from '../api/help';
 
