@@ -949,7 +949,7 @@ export default function messageManager(socket, socketTo, emitTo) {
 
   socket.on('roll-dice', async (data, fn) => {
     if (noDataInfo(data, fn)) return;
-    const { canZero, dice, diceSkin, modifiers, roomId } = data;
+    const { canZero, dice, diceSkin, modifiers, roomId, observation } = data;
     // Validate input data
     if (
       !Array.isArray(dice) ||
@@ -1055,6 +1055,13 @@ export default function messageManager(socket, socketTo, emitTo) {
       diceResults.push({ value: rollDice(sides, Number(index)), sides });
     }
 
+    // Optional reason of the roll. It is stored as an empty string when the
+    // client does not send one, so the column is never null.
+    const diceObservation =
+      typeof observation === 'string'
+        ? observation.substring(0, getIniConfig('MESSAGE_SIZE')).trim()
+        : '';
+
     // Result
     const diceHistory = db.getTable('diceHistory');
 
@@ -1062,6 +1069,7 @@ export default function messageManager(socket, socketTo, emitTo) {
       date: Date.now(),
       results: diceResults,
       modifiers: finalMods,
+      observation: diceObservation,
       skin,
       canZero,
       userId,
@@ -1071,6 +1079,7 @@ export default function messageManager(socket, socketTo, emitTo) {
     const diceData = await diceHistory.set(roomId, {
       results: diceResults,
       modifiers: finalMods,
+      observation: diceObservation,
       date: result.date,
       canZero,
       userId,
@@ -1081,6 +1090,11 @@ export default function messageManager(socket, socketTo, emitTo) {
     // Complete
     socketTo(roomId, 'roll-result', result);
 
-    fn({ success: true, results: diceResults, id: diceData.id });
+    fn({
+      success: true,
+      results: diceResults,
+      observation: diceObservation,
+      id: diceData.id,
+    });
   });
 }

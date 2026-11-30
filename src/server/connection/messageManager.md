@@ -33,6 +33,7 @@ Every event below is throttled by `createRateLimit` (see [`values.js`](./values.
 | `userMsgLoadIsRateLimited`    | `MESSAGES_LOAD`   | `load-messages`, `load-dice-history`                                           |
 | `userDiceIsRateLimited`       | `DICE_ROLLS`      | `roll-dice`                                                                    |
 | `userUpdateDiceIsRateLimited` | `DICE_ROLLS`      | `set-dice`                                                                     |
+| `userTypingIsRateLimited`     | `TYPING`          | `typing`                                                                       |
 
 ---
 
@@ -235,6 +236,44 @@ Paginated history with optional filters.
 
 ---
 
+## Typing
+
+### `typing`
+
+Tells the room that the account is typing a message and broadcasts `user-typing` to the other
+members. Nothing is stored: the notification is fire and forget, so a client that stops sending it
+can never leave a stuck "is typing" badge behind.
+
+Only the accounts allowed to send messages in the room may call it (see `canSpeakInRoom`).
+
+**Payload**
+
+```json
+{ "roomId": "lobby" }
+```
+
+**Acknowledgment**
+
+```json
+{ "success": true }
+```
+
+**Broadcast — `user-typing`**
+
+```json
+{ "roomId": "lobby", "userId": "alice", "nickname": "Alice", "date": 1730419200000 }
+```
+
+**Errors**
+
+| Code | Meaning                                   |
+| ---- | ----------------------------------------- |
+| `1`  | Room not found                            |
+| `2`  | You are not in this room                  |
+| `3`  | You are in read-only mode                 |
+
+---
+
 ## Dice
 
 ### `roll-dice`
@@ -249,6 +288,7 @@ Rolls one or more dice and broadcasts `roll-result`.
   "canZero": false,
   "dice": [6, 6, 20],
   "modifiers": [{ "index": 0, "original": "1d6", "expression": "1d6+2" }],
+  "observation": "Attack roll against the dragon",
   "diceSkin": {
     "img": "data:image/png;base64,...",
     "border": "#000",
@@ -265,12 +305,18 @@ Rolls one or more dice and broadcasts `roll-result`.
 | `dice`      | `number[]`                               | Sides of each die (non-empty)                        |
 | `canZero`   | `boolean`                                | When `true` the result is `0..n-1` instead of `1..n` |
 | `modifiers` | `Array<{ index, original, expression }>` | Exactly three string/number fields per entry         |
+| `observation` | `string`                               | Optional. Why the dice were rolled. Defaults to `""` |
 | `diceSkin`  | `object`                                 | Optional. Falls back to the skin saved by `set-dice` |
 
 **Acknowledgment**
 
 ```json
-{ "success": true, "results": [{ "value": 4, "sides": 6 }], "id": "a1b2c3" }
+{
+  "success": true,
+  "results": [{ "value": 4, "sides": 6 }],
+  "observation": "Attack roll against the dragon",
+  "id": "a1b2c3"
+}
 ```
 
 **Broadcast — `roll-result`**
@@ -280,6 +326,7 @@ Rolls one or more dice and broadcasts `roll-result`.
   "date": 1730419200000,
   "results": [{ "value": 4, "sides": 6 }],
   "modifiers": [{ "index": 0, "original": "1d6", "expression": "1d6+2" }],
+  "observation": "Attack roll against the dragon",
   "skin": {
     "img": null,
     "border": null,

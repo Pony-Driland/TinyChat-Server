@@ -178,6 +178,7 @@ export const startDatabase = async (appStorage) => {
         ['canZero', 'BOOLEAN', 'NOT NULL'],
         ['results', 'JSON', 'NOT NULL'],
         ['modifiers', 'JSON', 'NOT NULL'],
+        ['observation', 'TEXT', "DEFAULT ''"],
         ['PRIMARY KEY (roomId, id)'],
         ['FOREIGN KEY (roomId) REFERENCES rooms(roomId) ON DELETE CASCADE'],
       ],
@@ -335,7 +336,17 @@ export const startDatabase = async (appStorage) => {
       );
     });
 
-    await db.startMigration(3);
+    db.migrator.addMigration(3, async (database) => {
+      // `observation` is the reason the dice were rolled. It is a free text
+      // shown next to the result, so an empty string is a valid value.
+      await database.run(
+        "ALTER TABLE diceHistory ADD COLUMN observation TEXT DEFAULT ''",
+        undefined,
+        'migration.diceHistory.observation',
+      );
+    });
+
+    await db.startMigration(4);
 
     // Complete
     console.log(`[APP] [${config.database.type}] Database connection opened.`);
