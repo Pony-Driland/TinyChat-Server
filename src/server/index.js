@@ -2,6 +2,7 @@ import { Server } from 'socket.io';
 import SocketIoProxyClient from 'tiny-server-essentials/proxy/client';
 import proxyOnConnection from 'tiny-server-essentials/proxy/client/onConnection';
 
+import { console } from '../api/isDebug';
 import startFiles from './appStorage';
 
 import messageManager from './connection/messageManager';
@@ -80,7 +81,7 @@ startFiles().then(async (appStorage) => {
   // On connection
   proxyOnConnection(io, proxy, ({ socket, emitTo, socketTo, socketEmit }) => {
     console.log(
-      `[APP] [${socket.handshake ? socket.handshake.address : '?.?.?.?'}] User connected: ${socket.id}`,
+      `[${socket.handshake ? socket.handshake.address : '?.?.?.?'}] User connected: ${socket.id}`,
     );
     messageManager(socket, socketTo, emitTo);
     userManager(socket, emitTo);
@@ -91,6 +92,6 @@ startFiles().then(async (appStorage) => {
 
   io.listen(appStorage.config.server.port);
   console.log(
-    `[APP] Server running on port ${appStorage.config.server.port}${proxy ? ` and in the proxy ${proxyAddress}` : ''}`,
+    `Server running on port ${appStorage.config.server.port}${proxy ? ` and in the proxy ${proxyAddress}` : ''}`,
   );
 });

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import ini from 'ini';
 
-import isDebug from './isDebug';
+import { isDebug, console } from './isDebug';
 
 /**
  * Resolves a file that ships next to the executable.
@@ -88,16 +88,16 @@ export async function ensureIniFile(iniFilePath, templateContent) {
   }
 
   if (!fs.existsSync(iniFilePath)) {
-    console.log(`[APP] [INI] File ${iniFilePath} does not exist. Copying template...`);
+    console.log(`[INI] File ${iniFilePath} does not exist. Copying template...`);
     fs.writeFileSync(iniFilePath, templateContent);
-    console.log(`[APP] [INI] Template copied to ${iniFilePath}`);
+    console.log(`[INI] Template copied to ${iniFilePath}`);
   } else {
-    console.log(`[APP] [INI] File ${iniFilePath} already exists.`);
+    console.log(`[INI] File ${iniFilePath} already exists.`);
   }
 
   const config = ini.parse(fs.readFileSync(iniFilePath, 'utf-8'));
   const defaultCfg = ini.parse(templateContent);
-  console.log('[APP] [INI] INI file loaded!');
+  console.log('[INI] INI file loaded!');
 
   return { newCfg: config, defaultCfg };
 }
@@ -110,20 +110,20 @@ export async function ensureIniFile(iniFilePath, templateContent) {
  * @returns {string}
  */
 export function createAppDirectory(FOLDER_NAME, defaultFolder) {
-  console.log('[APP] [INFO] Starting data directory creation...');
+  console.log('[INFO] Starting data directory creation...');
 
   const appDirectory = !isDebug()
     ? path.join(path.dirname(process.execPath), FOLDER_NAME) // For production, next to the .exe
     : path.join(defaultFolder, `../${FOLDER_NAME}`); // For development, inside the project folder
 
-  console.log(`[APP] [INFO] Checking if directory ${appDirectory} exists...`);
+  console.log(`[INFO] Checking if directory ${appDirectory} exists...`);
 
   if (!fs.existsSync(appDirectory)) {
-    console.log(`[APP] [WARNING] Directory ${appDirectory} not found. Creating...`);
+    console.log(`[WARNING] Directory ${appDirectory} not found. Creating...`);
     fs.mkdirSync(appDirectory, { recursive: true });
-    console.log(`[APP] [SUCCESS] Directory ${appDirectory} successfully created.`);
+    console.log(`[SUCCESS] Directory ${appDirectory} successfully created.`);
   } else {
-    console.log(`[APP] [INFO] Directory ${appDirectory} already exists.`);
+    console.log(`[INFO] Directory ${appDirectory} already exists.`);
   }
 
   return appDirectory;

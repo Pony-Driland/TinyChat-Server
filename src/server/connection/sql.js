@@ -1,6 +1,6 @@
 import { join } from 'path';
 import PuddySql from 'puddysql';
-import isDebug from '../../api/isDebug';
+import { isDebug, console } from '../../api/isDebug';
 
 const db = new PuddySql.Instance();
 
@@ -8,7 +8,7 @@ export const startDatabase = async (appStorage) => {
   const { config, appDir } = appStorage;
   try {
     // Opening the database
-    console.log(`[APP] [${config.database.type}] Starting database...`);
+    console.log(`[${config.database.type}] Starting database...`);
 
     // Sqlite3
     if (config.database.type === 'sqlite3') await db.initSqlite3(join(appDir(), `./database.db`));
@@ -23,17 +23,17 @@ export const startDatabase = async (appStorage) => {
       });
     // Nothing
     else {
-      console.log('[APP] No database detected.');
+      console.log('No database detected.');
       return false;
     }
 
     // Tables time
-    console.log(`[APP] [${config.database.type}] Loading tables...`);
+    console.log(`[${config.database.type}] Loading tables...`);
 
     // Start database
 
     // Stores room configurations, including password, etc.
-    console.log(`[APP] [${config.database.type}] [table] Loading rooms...`);
+    console.log(`[${config.database.type}] [table] Loading rooms...`);
     await db.initTable({ name: 'rooms', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY DEFAULT (lower(hex(randomblob(16))))'],
       ['title', 'TEXT'],
@@ -59,7 +59,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores room tokens data
-    console.log(`[APP] [${config.database.type}] [table] Loading room tokens...`);
+    console.log(`[${config.database.type}] [table] Loading room tokens...`);
     await db.initTable({ name: 'roomTokens', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['prompt', 'INTEGER'],
@@ -72,7 +72,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores room hash data
-    console.log(`[APP] [${config.database.type}] [table] Loading room hash...`);
+    console.log(`[${config.database.type}] [table] Loading room hash...`);
     await db.initTable({ name: 'roomHash', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['prompt', 'TEXT'],
@@ -85,7 +85,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores mod users from room
-    console.log(`[APP] [${config.database.type}] [table] Loading room moderators...`);
+    console.log(`[${config.database.type}] [table] Loading room moderators...`);
     await db.initTable({ name: 'roomModerators', id: 'roomId', subId: 'userId' }, [
       ['roomId', 'TEXT'],
       ['userId', 'TEXT'],
@@ -94,7 +94,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores the rooms an user joined at least once.
-    console.log(`[APP] [${config.database.type}] [table] Loading room members...`);
+    console.log(`[${config.database.type}] [table] Loading room members...`);
     await db.initTable({ name: 'roomMembers', id: 'roomId', subId: 'userId' }, [
       ['roomId', 'TEXT'],
       ['userId', 'TEXT'],
@@ -104,7 +104,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores users banned from room
-    console.log(`[APP] [${config.database.type}] [table] Loading room banned users...`);
+    console.log(`[${config.database.type}] [table] Loading room banned users...`);
     await db.initTable({ name: 'roomBannedUsers', id: 'roomId', subId: 'userId' }, [
       ['roomId', 'TEXT'],
       ['userId', 'TEXT'],
@@ -115,7 +115,7 @@ export const startDatabase = async (appStorage) => {
     // Stores the users allowed to speak in a room.
     // Every user that joins a room is a read-only guest until the room owner
     // (or a moderator) grants the permission to send messages.
-    console.log(`[APP] [${config.database.type}] [table] Loading room permissions...`);
+    console.log(`[${config.database.type}] [table] Loading room permissions...`);
     await db.initTable({ name: 'roomPermissions', id: 'roomId', subId: 'userId' }, [
       ['roomId', 'TEXT'],
       ['userId', 'TEXT'],
@@ -142,7 +142,7 @@ export const startDatabase = async (appStorage) => {
     ];
 
     // Stores room histories
-    console.log(`[APP] [${config.database.type}] [table] Loading history...`);
+    console.log(`[${config.database.type}] [table] Loading history...`);
     await db.initTable(
       {
         name: 'history',
@@ -153,7 +153,7 @@ export const startDatabase = async (appStorage) => {
     );
 
     // Stores room deleted histories
-    console.log(`[APP] [${config.database.type}] [table] Loading deleted history...`);
+    console.log(`[${config.database.type}] [table] Loading deleted history...`);
     await db.initTable(
       {
         name: 'historyDeleted',
@@ -185,7 +185,7 @@ export const startDatabase = async (appStorage) => {
     );
 
     // Stores user credentials
-    console.log(`[APP] [${config.database.type}] [table] Loading users...`);
+    console.log(`[${config.database.type}] [table] Loading users...`);
     await db.initTable({ name: 'users', id: 'userId' }, [
       ['userId', 'TEXT', 'PRIMARY KEY'],
       ['password', 'TEXT', 'NOT NULL'],
@@ -193,7 +193,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores users dice
-    console.log(`[APP] [${config.database.type}] [table] Loading dices...`);
+    console.log(`[${config.database.type}] [table] Loading dices...`);
     await db.initTable({ name: 'usersDice', id: 'userId' }, [
       ['userId', 'TEXT', 'PRIMARY KEY'],
       ['bg', 'TEXT'],
@@ -206,7 +206,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores the list of server moderators
-    console.log(`[APP] [${config.database.type}] [table] Loading moderators...`);
+    console.log(`[${config.database.type}] [table] Loading moderators...`);
     await db.initTable({ name: 'moderators', id: 'userId' }, [
       ['userId', 'TEXT', 'PRIMARY KEY'],
       ['reason', 'TEXT'],
@@ -215,7 +215,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores the list of banned users
-    console.log(`[APP] [${config.database.type}] [table] Loading banned accounts...`);
+    console.log(`[${config.database.type}] [table] Loading banned accounts...`);
     await db.initTable({ name: 'banned', id: 'userId' }, [
       ['userId', 'TEXT', 'PRIMARY KEY'],
       ['reason', 'TEXT'],
@@ -223,7 +223,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores room private data
-    console.log(`[APP] [${config.database.type}] [table] Loading private room data...`);
+    console.log(`[${config.database.type}] [table] Loading private room data...`);
     await db.initTable({ name: 'privateRoomData', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['data', 'JSON', 'NOT NULL'],
@@ -231,7 +231,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores room data
-    console.log(`[APP] [${config.database.type}] [table] Loading room data...`);
+    console.log(`[${config.database.type}] [table] Loading room data...`);
     await db.initTable({ name: 'roomData', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['data', 'JSON', 'NOT NULL'],
@@ -239,7 +239,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores room rpg schema data
-    console.log(`[APP] [${config.database.type}] [table] Loading rpg schema...`);
+    console.log(`[${config.database.type}] [table] Loading rpg schema...`);
     await db.initTable({ name: 'rpgSchema', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['data', 'JSON', 'NOT NULL'],
@@ -252,7 +252,7 @@ export const startDatabase = async (appStorage) => {
     // `all`) or only on the rooms listed in `roomPlaylistRooms` (`scope`
     // `rooms`). The tracks are stored as JSON so the client is free to evolve
     // the track format without a schema change.
-    console.log(`[APP] [${config.database.type}] [table] Loading room playlists...`);
+    console.log(`[${config.database.type}] [table] Loading room playlists...`);
     await db.initTable({ name: 'roomPlaylists', id: 'playlistId' }, [
       ['playlistId', 'TEXT', 'PRIMARY KEY'],
       ['ownerId', 'TEXT', 'NOT NULL'],
@@ -269,7 +269,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Binds a `scope = 'rooms'` playlist to the rooms it can be used on.
-    console.log(`[APP] [${config.database.type}] [table] Loading room playlist rooms...`);
+    console.log(`[${config.database.type}] [table] Loading room playlist rooms...`);
     await db.initTable({ name: 'roomPlaylistRooms', id: 'playlistId', subId: 'roomId' }, [
       ['playlistId', 'TEXT', 'NOT NULL'],
       ['roomId', 'TEXT', 'NOT NULL'],
@@ -283,7 +283,7 @@ export const startDatabase = async (appStorage) => {
     // position from `position` + (`updatedAt` - now) while `playing` is set.
     // This keeps the sync to a single row per room instead of a stream of
     // updates.
-    console.log(`[APP] [${config.database.type}] [table] Loading room player...`);
+    console.log(`[${config.database.type}] [table] Loading room player...`);
     await db.initTable({ name: 'roomPlayer', id: 'roomId' }, [
       ['roomId', 'TEXT', 'PRIMARY KEY'],
       ['playlistId', 'TEXT'],
@@ -304,7 +304,7 @@ export const startDatabase = async (appStorage) => {
     ]);
 
     // Stores audit data
-    console.log(`[APP] [${config.database.type}] [table] Loading audit...`);
+    console.log(`[${config.database.type}] [table] Loading audit...`);
     await db.initTable({ name: 'audit', id: 'auditId' }, [
       ['auditId', 'TEXT', 'PRIMARY KEY DEFAULT (lower(hex(randomblob(16))))'],
       ['userId', 'TEXT', 'NOT NULL'],
@@ -349,7 +349,7 @@ export const startDatabase = async (appStorage) => {
     await db.startMigration(4);
 
     // Complete
-    console.log(`[APP] [${config.database.type}] Database connection opened.`);
+    console.log(`[${config.database.type}] Database connection opened.`);
 
     // Warn when the database still has uppercase user ids. The migration is
     // not automatic because it rewrites primary keys, which must be done
@@ -361,7 +361,7 @@ export const startDatabase = async (appStorage) => {
 
     if (pending.length > 0) {
       console.warn(
-        `[APP] [WARNING] ${pending.length} user id(s) are not lowercase. ` +
+        `[WARNING] ${pending.length} user id(s) are not lowercase. ` +
           'Run "tiny-chat-archive migrate-usernames" to fix them.',
       );
     }

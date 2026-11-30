@@ -2,11 +2,23 @@ import path from 'path';
 import { isJsonObject } from 'tiny-essentials/basics/objChecker';
 import SocketIoProxyServer from 'tiny-server-essentials/proxy/server';
 
+import { pConsole as console } from '../api/isDebug';
 import { applyOverrides, ConfigOverrideError, parseOverrides } from '../api/configOverrides';
 import { VERSION, getProxyHelp } from '../api/help';
 
 import { createAppDirectory, ensureIniFile, getIniBoolean, parseCorsOrigin } from '../api/ini';
 import proxyTemplate from './proxy-config.ini';
+
+const tdbProxy = new TinyDebugger({
+  id: '[PROXY]',
+  useLogColors: true,
+  autoHideId: true,
+  useLogTimestamp: true,
+  debugMode: true,
+  logger: {},
+});
+
+const console = tdbProxy.toConsole();
 
 /**
  * @typedef {{ server: { port: number; timeout: number; auth: string; debug: boolean } }} IniCfg
@@ -37,14 +49,14 @@ const startServer = async () => {
     applied = applyOverrides(newCfg, overrides, defaultCfg);
   } catch (error) {
     if (error instanceof ConfigOverrideError) {
-      console.error(`[PROXY] [CONFIG] ${error.message}`);
+      console.error(`[CONFIG] ${error.message}`);
       process.exit(1);
     }
     throw error;
   }
 
   if (applied.length > 0) {
-    console.log(`[PROXY] [CONFIG] Applied ${applied.length} override(s): ${applied.join(', ')}`);
+    console.log(`[CONFIG] Applied ${applied.length} override(s): ${applied.join(', ')}`);
   }
 
   /** @type {IniCfg} */
@@ -81,29 +93,25 @@ const startServer = async () => {
   proxy.connTimeout = CONNECTION_TIMEOUT;
   proxy.listenAdapter('/');
 
-  proxy.on('connection', (userSocket) => console.log('[PROXY] User connected:', userSocket.id));
-  proxy.on('disconnect', (userSocket) => console.log('[PROXY] User disconnected:', userSocket.id));
-  proxy.on('connection-timeout', (userSocket) => console.log('[PROXY] Timeout:', userSocket.id));
+  proxy.on('connection', (userSocket) => console.log('User connected:', userSocket.id));
+  proxy.on('disconnect', (userSocket) => console.log('User disconnected:', userSocket.id));
+  proxy.on('connection-timeout', (userSocket) => console.log('Timeout:', userSocket.id));
 
   proxy.on('user-update', (userSocket, type, room) => {
-    if (IS_DEBUG) console.log(`[PROXY] User updated:`, userSocket.id, type, room);
+    if (IS_DEBUG) console.log(`User updated:`, userSocket.id, type, room);
   });
 
   proxy.on('user-event', (userSocket, eventName, args) => {
-    if (IS_DEBUG) console.log('[PROXY] Debug:', eventName, args);
+    if (IS_DEBUG) console.log('Debug:', eventName, args);
   });
 
-  proxy.on('server-connection', (userSocket) =>
-    console.log('[PROXY] Server connected:', userSocket.id),
-  );
-  proxy.on('server-disconnect', (userSocket) =>
-    console.log('[PROXY] Server disconnected:', userSocket.id),
-  );
+  proxy.on('server-connection', (userSocket) => console.log('Server connected:', userSocket.id));
+  proxy.on('server-disconnect', (userSocket) => console.log('Server disconnected:', userSocket.id));
 
   // Start
   proxy.server.listen(PROXY_PORT);
-  console.log(`[PROXY] Using debug? ${IS_DEBUG ? 'Yes' : 'No'}`);
-  console.log('[PROXY] Server Online:', PROXY_PORT);
+  console.log(`Using debug? ${IS_DEBUG ? 'Yes' : 'No'}`);
+  console.log('Server Online:', PROXY_PORT);
 };
 
 // Run

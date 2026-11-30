@@ -1,6 +1,7 @@
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join } from 'path';
 
+import { console } from '../api/isDebug';
 import { startDatabase } from './connection/sql';
 import { _setIniConfig } from './connection/values';
 import { applyOverrides, ConfigOverrideError, parseOverrides } from '../api/configOverrides';
@@ -12,9 +13,9 @@ export default async function startFiles() {
   const appStorage = {};
   try {
     // Start content
-    console.log(`[APP] [INFO] Starting folder...`);
+    console.log(`[INFO] Starting folder...`);
     const appDir = createAppDirectory('tiny-chat_data', __dirname);
-    console.log(`[APP] [INFO] Folder: ${appDir}`);
+    console.log(`[INFO] Folder: ${appDir}`);
 
     // Start ini file
     const config = {};
@@ -29,14 +30,14 @@ export default async function startFiles() {
       applied = applyOverrides(newCfg, overrides, defaultCfg);
     } catch (error) {
       if (error instanceof ConfigOverrideError) {
-        console.error(`[APP] [CONFIG] ${error.message}`);
+        console.error(`[CONFIG] ${error.message}`);
         process.exit(1);
       }
       throw error;
     }
 
     if (applied.length > 0) {
-      console.log(`[APP] [CONFIG] Applied ${applied.length} override(s): ${applied.join(', ')}`);
+      console.log(`[CONFIG] Applied ${applied.length} override(s): ${applied.join(', ')}`);
     }
 
     /**
@@ -117,7 +118,7 @@ export default async function startFiles() {
   }
 
   if (canStart) {
-    console.log(`[APP] [INFO] Starting app...`);
+    console.log(`[INFO] Starting app...`);
     return appStorage;
   }
   return null;

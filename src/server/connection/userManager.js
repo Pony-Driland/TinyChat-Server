@@ -1,3 +1,4 @@
+import { console } from '../../api/isDebug';
 import db from './sql';
 import {
   userIsRateLimited,
@@ -476,7 +477,7 @@ export default function userManager(socket, emitTo) {
 
     // Success!
     console.log(
-      `[APP] [${socket.handshake ? socket.handshake.address : '?.?.?.?'}] User ${userId} logged in: ${socket.id}`,
+      `[${socket.handshake ? socket.handshake.address : '?.?.?.?'}] User ${userId} logged in: ${socket.id}`,
     );
 
     // Complete
@@ -498,7 +499,7 @@ export default function userManager(socket, emitTo) {
 
     // Bye
     console.log(
-      `[APP] [${ipAddress}] ${userId ? `User ${userId}` : 'Unknown user'} disconnected: ${socket.id}`,
+      `[${ipAddress}] ${userId ? `User ${userId}` : 'Unknown user'} disconnected: ${socket.id}`,
     );
 
     // Disconnect user from rooms
