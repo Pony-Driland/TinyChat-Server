@@ -1,8 +1,9 @@
 import path from 'path';
 import { isJsonObject } from 'tiny-essentials/basics/objChecker';
+import TinyDebugger from 'tiny-essentials/libs/tools/TinyDebugger';
 import SocketIoProxyServer from 'tiny-server-essentials/proxy/server';
 
-import { formatLogTimestamp } from '../api/isDebug';
+import { formatLogTimestamp, useLogColors } from '../api/isDebug';
 import { applyOverrides, ConfigOverrideError, parseOverrides } from '../api/configOverrides';
 import { VERSION, getProxyHelp } from '../api/help';
 
@@ -11,7 +12,7 @@ import proxyTemplate from './proxy-config.ini';
 
 const tdbProxy = new TinyDebugger({
   id: '[_main_class_PROXY_reset_]',
-  useLogColors: true,
+  useLogColors,
   autoHideId: true,
   useLogTimestamp: true,
   debugMode: true,

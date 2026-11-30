@@ -30,6 +30,9 @@ On the first run the proxy creates `tiny-chat_proxy/` next to the executable and
 
 The proxy also answers `-h`/`--help` and `-v`/`--version`.
 
+The colored terminal output is enabled by default. Pass `--no-color` to disable it (or set
+`NO_COLOR=1`); `--color` forces it back on.
+
 ## Configuration
 
 | Section | Key | Default | Description |

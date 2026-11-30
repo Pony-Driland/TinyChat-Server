@@ -51,6 +51,8 @@ DESCRIPTION
 OPTIONS
   -h, --help       Show this help
   -v, --version    Show the version
+  --no-color       Disable the colored terminal output
+  --color          Force the colored terminal output (default)
 
 CONFIGURATION OVERRIDES
   --set <section>.<key>=<value>   Override a config.ini value (repeatable)
@@ -103,6 +105,8 @@ OPTIONS
   -a, --app <mode>   Application to run (default: server)
   -h, --help         Show this help
   -v, --version      Show the version
+  --no-color         Disable the colored terminal output
+  --color            Force the colored terminal output (default)
 
 CONFIGURATION OVERRIDES
   --set <section>.<key>=<value>   Override a config value (repeatable)
@@ -156,6 +160,8 @@ DESCRIPTION
 OPTIONS
   -h, --help       Show this help
   -v, --version    Show the version
+  --no-color       Disable the colored terminal output
+  --color          Force the colored terminal output (default)
 
 CONFIGURATION OVERRIDES
   --set <section>.<key>=<value>   Override a proxy-config.ini value (repeatable)

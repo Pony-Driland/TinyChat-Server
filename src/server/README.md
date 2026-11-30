@@ -38,6 +38,9 @@ node src/launcher.js --set server.port=8080 --set database.type=postgre
 
 The server also answers `-h`/`--help` (usage) and `-v`/`--version`.
 
+The colored terminal output is enabled by default. Pass `--no-color` to disable it (or set
+`NO_COLOR=1`); `--color` forces it back on.
+
 ## ⚙️ Configuration
 
 | Section | Key | Default | Description |
