@@ -10,7 +10,7 @@ import { createAppDirectory, ensureIniFile, getIniBoolean, parseCorsOrigin } fro
 import proxyTemplate from './proxy-config.ini';
 
 const tdbProxy = new TinyDebugger({
-  id: '[PROXY]',
+  id: '[_main_class_PROXY_reset_]',
   useLogColors: true,
   autoHideId: true,
   useLogTimestamp: true,

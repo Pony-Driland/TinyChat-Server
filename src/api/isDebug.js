@@ -6,10 +6,10 @@ export function isDebug() {
 }
 
 export const formatLogTimestamp = (date, defaultFormatted) =>
-  `\x1b[90m[${defaultFormatted}]\x1b[0m`;
+  `[_gray_${defaultFormatted}_reset_]`;
 
 export const tdbApp = new TinyDebugger({
-  id: '[APP]',
+  id: '[_main_class_APP_reset_]',
   useLogColors: true,
   autoHideId: true,
   useLogTimestamp: true,
