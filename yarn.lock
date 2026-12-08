@@ -6036,10 +6036,10 @@ timed-out@^4.0.1:
   resolved "https://registry.yarnpkg.com/timed-out/-/timed-out-4.0.1.tgz#f32eacac5a175bea25d7fab565ab3ed8741ef56f"
   integrity sha512-G7r3AhovYtr5YKOWQkta8RKAPb+J9IsO4uVmzjl8AZwfhs8UcUwTiD6gcJYSgOtzyjvQKrKYn41syHbUWMkafA==
 
-tiny-essentials@^1.30.0:
-  version "1.30.0"
-  resolved "https://registry.yarnpkg.com/tiny-essentials/-/tiny-essentials-1.30.0.tgz#37b027586a242a01aeabbd03c31e054484b9827c"
-  integrity sha512-ktYZneRqtwsx1ve5/bIGnS5sBPG1F2re5FXDqb6t+5CyZlJ3wX2q7iYG3/peZtfzLdLCQFtOdjk4a8S3HAmdiw==
+tiny-essentials@^1.30.5:
+  version "1.30.5"
+  resolved "https://registry.yarnpkg.com/tiny-essentials/-/tiny-essentials-1.30.5.tgz#4ee4cf8109b976c66e5acf7f4ae61917afb287d9"
+  integrity sha512-2kkQ68QMcvXh2bkKvv2zwi3tdb45EFe90mzo4ryn/2ruXR8DJilv7yDncDH9Z/+0i+WNiUO9HaP/CGmQRfjX4Q==
 
 tiny-server-essentials@^1.1.3:
   version "1.1.3"
