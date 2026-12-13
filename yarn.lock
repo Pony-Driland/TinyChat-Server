@@ -4712,10 +4712,10 @@ proxy-addr@^2.0.7:
     forwarded "0.2.0"
     ipaddr.js "1.9.1"
 
-puddysql@^1.0.0-beta-10:
-  version "1.0.0-beta-10"
-  resolved "https://registry.yarnpkg.com/puddysql/-/puddysql-1.0.0-beta-10.tgz#db81371da68ac6d506f8a427dc252202ff8ec771"
-  integrity sha512-rM9SltrDJrxba0rGH63AgpUSmgLwYAgguy3UfVY/bDLBbtP361dhuy7O6VcRmma5BryAYzrHmrsKIQW8ZMiDLA==
+puddysql@^1.0.0-beta-14:
+  version "1.0.0-beta-14"
+  resolved "https://registry.yarnpkg.com/puddysql/-/puddysql-1.0.0-beta-14.tgz#1f32dc3076a9554bb4e57f1680d6f817ada2fe7a"
+  integrity sha512-WQDNnL/Gk2QMODPvgrx/HhhvB5EtNgms32/8QgMUEcqIeyH3mjqRhm2KDkJoxSf1IY2vqhzvKChpgEazzXG5rA==
   dependencies:
     "@types/lodash" "^4.17.19"
     "@types/pg" "^8.15.4"
