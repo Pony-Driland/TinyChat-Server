@@ -32,7 +32,7 @@
         "events": "^3.3.0",
         "ini": "^7.0.0",
         "pg": "^8.23.1",
-        "puddysql": "^1.0.0-beta-14",
+        "puddysql": "^1.0.0-beta",
         "socket.io": "^4.8.4",
         "socket.io-client": "^4.8.4",
         "sqlite": "^5.1.1",
