@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@babel/cli@^7.28.3":
-  version "7.28.3"
-  resolved "https://registry.yarnpkg.com/@babel/cli/-/cli-7.28.3.tgz#f33693753bc103ab0084a5776ccf8ab8a140038b"
-  integrity sha512-n1RU5vuCX0CsaqaXm9I0KUCNKNQMy5epmzl/xdSSm70bSqhg9GWhgeosypyQLc0bK24+Xpk1WGzZlI9pJtkZdg==
+"@babel/cli@^7.29.20":
+  version "7.29.20"
+  resolved "https://registry.yarnpkg.com/@babel/cli/-/cli-7.29.20.tgz#8c40861465ea2b02185e841bf159cdcf95ac896f"
+  integrity sha512-D6IGl+j4Lzx+Yo31H0bEMBext9LrCRP8nxDRQjNP9eAzYJUchg9UjAe7TS9Z+MiMXOeMovICbPlS78/Iu7VsBA==
   dependencies:
     "@jridgewell/trace-mapping" "^0.3.28"
     commander "^6.2.0"
